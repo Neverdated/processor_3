@@ -5,7 +5,7 @@ module immediate_gen
 );
 
 	always_comb
-		case(instruction[6:2])
+		unique casez(instruction[6:2])
 
 			//S-TYPE
 			5'b01000:
@@ -20,7 +20,7 @@ module immediate_gen
 				immgen_out = {{(12){instruction[31]}}, instruction[19:12], instruction[20], instruction[30:21], 1'b0 };
 
 			//U-TYPE
-			5'b01101, 5'b00101:
+			5'b0?101:
 				immgen_out = {instruction[31:12], 12'b0 };
 
 			//I-TYPE

@@ -88,6 +88,10 @@ module memory_access
 							pc_set <= 1;
 						end
 
+					default:
+						//interrupt
+						$display("%t. ERROR: unknown funct3 in branch-instruction!", $time);
+
 				endcase
 			end
 
@@ -118,15 +122,23 @@ module memory_access
 
 						2'b00: result = { {16{dm_dataout[15]}}, dm_dataout[15:0] };
 						2'b10: result = { {16{dm_dataout[31]}}, dm_dataout[31:16] };
-						//trap
-						default: result = { {16{dm_dataout[15]}}, dm_dataout[15:0] };
+						
+						default:
+						begin
+							//interrupt
+							$display("%t. ERROR: unknown opcode in load-instruction!", $time);
+							result = { {16{dm_dataout[15]}}, dm_dataout[15:0] };
+						end
 
 					endcase
 
 				2'b10:
 					if( result_ma[0] | result_ma[1] )
-						//trap
+					begin
+						//interrupt
+						$display("%t. ERROR: unknown opcode in load-instruction!", $time);
 						result = dm_dataout;
+					end
 					else
 						result = dm_dataout;
 
@@ -184,9 +196,11 @@ module memory_access
 							dm_datain = { operand_2_ma[15:0], 16'b0 };
 						end
 
-						//trap
+						
 						default:
 						begin
+							//interrupt
+							$display("%t. ERROR: unknown funct3 in store-instruction!", $time);
 							byte_enable = 4'b0011;
 							dm_datain = { 16'b0, operand_2_ma[15:0] };
 						end

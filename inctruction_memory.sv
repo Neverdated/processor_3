@@ -1,5 +1,5 @@
 module instruction_memory
-#( MEM_SIZE = 64 )
+#( MEM_SIZE = 32 )
 (
 	input logic clk,
 	input logic [31:0] im_addr_r,

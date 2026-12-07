@@ -55,7 +55,7 @@ module decode_instruction
 				operand_2 <= gpr_dataout_2;
 				immediate <= immgen_out;
 
-				case(instruction[6:0])
+				unique casez(instruction[6:0])
 
 					//load
 					7'b0000011:
@@ -123,7 +123,7 @@ module decode_instruction
 					end
 
 					//alu
-					7'b0110011, 7'b0010011:
+					7'b0?10011:
 					begin
 						load_ex <= 0;
 						store_ex <= 0;
@@ -148,8 +148,9 @@ module decode_instruction
 						alu_opcode_ex <= 4'b1111;
 					end
 
-					//trap
-					//default:
+					//interrupt
+					default:
+						$display("%t. ERROR: unknown instruction opcode!", $time);
 
 				endcase
 			end
